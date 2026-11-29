@@ -13,6 +13,7 @@
             <div class="d-flex gap-2">
                 <a href="{{ url('/aldi') }}" class="btn btn-light btn-sm fw-semibold">Biodata Aldi</a>
                 <a href="{{ url('/biodata') }}" class="btn btn-outline-light btn-sm">Biodata Weda</a>
+                <a href="{{ url('/dwi') }}" class="btn btn-outline-light btn-sm">Biodata dwi</a>
             </div>
         </div>
     </nav>
