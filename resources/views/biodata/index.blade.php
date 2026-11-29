@@ -170,6 +170,30 @@
             @endforeach
         </div>
 
+        <div class="section">
+            <h2>Portofolio</h2>
+            @forelse ($portofolio as $p)
+                <div class="item-card">
+                    <div class="item-top">
+                        <span>{{ $p->judul }}</span>
+                        <span class="periode">{{ $p->kategori }} • {{ $p->tahun }}</span>
+                    </div>
+                    <p style="font-size: 13px; color: #334155;">{{ $p->deskripsi }}</p>
+                    @if ($p->teknologi)
+                        <p style="font-size: 12px; color: #64748b; margin-top: 4px;">Teknologi: {{ $p->teknologi }}</p>
+                    @endif
+                    @if ($p->tautan)
+                        <p style="font-size: 12px; margin-top: 4px;"><a href="{{ $p->tautan }}" target="_blank" rel="noopener">Lihat proyek</a></p>
+                    @endif
+                </div>
+            @empty
+                <p style="font-size: 14px;">Belum ada portofolio. Tambahkan lewat menu Kelola Portofolio.</p>
+            @endforelse
+            <p style="margin-top: 14px; font-size: 14px;">
+                <a href="{{ route('portofolio.index') }}"><strong>Kelola Portofolio</strong></a>
+            </p>
+        </div>
+
         <div class="footer">
             <span>Diakses pada: {{ $biodata['waktu_akses'] }}</span>
             <span>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PortofolioWeda;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -50,6 +51,9 @@ class BiodataControllerWeda extends Controller
         $biodata['inisial'] = Str::of($biodata['nama_panggilan'])->substr(0, 1)->upper();
         $biodata['waktu_akses'] = now()->translatedFormat('d F Y, H:i') . ' WITA';
 
-        return view('biodata.index', compact('biodata'));
+        // Portofolio dari database (tb_biodata_weda), 6 terbaru
+        $portofolio = PortofolioWeda::latest('id')->take(6)->get();
+
+        return view('biodata.index', compact('biodata', 'portofolio'));
     }
 }
