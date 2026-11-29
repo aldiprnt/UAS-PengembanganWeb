@@ -1,105 +1,35 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata — {{ $biodata['nama_lengkap'] }} | {{ config('app.name', 'Laravel') }}</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: #f4f6f9;
-            color: #1e293b;
-            line-height: 1.6;
-            padding: 32px 16px;
-        }
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #0f172a, #1d4ed8);
-            color: #ffffff;
-            padding: 28px 32px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .avatar {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .header h1 { font-size: 24px; margin-bottom: 4px; }
-        .header p { font-size: 14px; opacity: 0.9; }
-        .section { padding: 24px 32px; border-bottom: 1px solid #e2e8f0; }
-        .section:last-child { border-bottom: none; }
-        .section h2 {
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #1d4ed8;
-            margin-bottom: 14px;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px 20px;
-        }
-        .info-item label {
-            display: block;
-            font-size: 12px;
-            color: #64748b;
-            font-weight: 600;
-        }
-        .info-item span { font-size: 14px; font-weight: 500; }
-        ul.list { padding-left: 20px; }
-        ul.list li { margin-bottom: 8px; font-size: 14px; }
-        .item-card {
-            padding: 12px 14px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background: #f8fafc;
-        }
-        .item-card:last-child { margin-bottom: 0; }
-        .item-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-        .periode { font-size: 12px; color: #1d4ed8; white-space: nowrap; }
-        .footer {
-            background: #f8fafc;
-            padding: 16px 32px;
-            font-size: 12px;
-            color: #64748b;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        a { color: #1d4ed8; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
-    <div class="container">
+@extends('layouts.app')
+
+@section('title', 'Biodata — ' . $biodata['nama_lengkap'])
+
+@section('content')
+<style>
+    .weda { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1e293b; line-height: 1.6; }
+    .weda h1, .weda h2, .weda p, .weda ul, .weda label { margin: 0; }
+    .weda .weda-card { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); overflow: hidden; }
+    .weda .header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 28px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .weda .avatar { width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; flex-shrink: 0; }
+    .weda .header h1 { font-size: 24px; margin-bottom: 4px; }
+    .weda .header p { font-size: 14px; opacity: .9; }
+    .weda .section { padding: 24px 32px; border-bottom: 1px solid #e2e8f0; }
+    .weda .section:last-child { border-bottom: none; }
+    .weda .section h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .04em; color: #1d4ed8; margin-bottom: 14px; }
+    .weda .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; }
+    .weda .info-item label { display: block; font-size: 12px; color: #64748b; font-weight: 600; }
+    .weda .info-item span { font-size: 14px; font-weight: 500; }
+    .weda ul.list { padding-left: 20px; }
+    .weda ul.list li { margin-bottom: 8px; font-size: 14px; }
+    .weda .item-card { padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
+    .weda .item-card:last-child { margin-bottom: 0; }
+    .weda .item-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .weda .periode { font-size: 12px; color: #1d4ed8; white-space: nowrap; }
+    .weda .footer { background: #f8fafc; padding: 16px 32px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .weda a { color: #1d4ed8; text-decoration: none; }
+    .weda a:hover { text-decoration: underline; }
+</style>
+
+<div class="weda">
+    <div class="weda-card">
         <div class="header">
             <div class="avatar">{{ $biodata['inisial'] }}</div>
             <div>
@@ -202,5 +132,5 @@
             </span>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection

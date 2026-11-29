@@ -11,8 +11,10 @@ Route::get('/', function () {
 });
 
 Route::get('/biodata', [BiodataControllerWeda::class, 'index'])->name('biodata.index');
-Route::get('/aldi', [AldiController::class, 'index'])->name('aldi.index');
-Route::get('/dwi', [DwiController::class, 'index'])->name('dwi.index');
+
+// Punya Aldi & Dwi (versi teman, dari remote)
+Route::resource('/aldi', AldiController::class);
+Route::resource('/dwi', DwiController::class);
 
 // CRUD Portofolio (Weda) — tabel tb_biodata_weda
 Route::prefix('biodata/portofolio')
