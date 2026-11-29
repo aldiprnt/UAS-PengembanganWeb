@@ -10,5 +10,5 @@ Route::get('/', function () {
 });
 
 Route::get('/biodata', [BiodataControllerWeda::class, 'index'])->name('biodata.index');
-Route::get('/aldi', [AldiController::class, 'index'])->name('aldi.index');
+Route::resource('/aldi', AldiController::class);
 Route::get('/dwi', [DwiController::class, 'index'])->name('dwi.index');
