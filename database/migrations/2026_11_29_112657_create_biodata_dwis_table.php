@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('biodata_aldis');
+        Schema::dropIfExists('biodata_dwis');
     }
 };
